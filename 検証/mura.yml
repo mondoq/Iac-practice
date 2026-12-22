@@ -1,0 +1,48 @@
+mkdir -p ~/village-lab && cd ~/village-lab
+
+cat << 'EOF' > village1.clab.yml
+name: village1
+
+topology:
+  nodes:
+    br-village1:
+      kind: bridge
+
+    house1:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - ip addr add 192.168.1.1/24 dev eth1
+
+    house2:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - ip addr add 192.168.1.2/24 dev eth1
+
+    house3:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - ip addr add 192.168.1.3/24 dev eth1
+
+    house4:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - ip addr add 192.168.1.4/24 dev eth1
+
+    house5:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - ip addr add 192.168.1.5/24 dev eth1
+
+  links:
+    - endpoints: ["br-village1:eth1", "house1:eth1"]
+    - endpoints: ["br-village1:eth2", "house2:eth1"]
+    - endpoints: ["br-village1:eth3", "house3:eth1"]
+    - endpoints: ["br-village1:eth4", "house4:eth1"]
+    - endpoints: ["br-village1:eth5", "house5:eth1"]
+EOF
+
