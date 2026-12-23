@@ -1,0 +1,28 @@
+name village2
+
+topology
+  nodes:
+    sw-village2:
+      kind cisco_iol
+      image vrnetlab/cisco_iol:L2-26.02.01
+      type2 L2
+
+    house1:
+      kind: linux
+      image: alpine:latest
+    house2:
+      kind: linux
+      image: alpine:latest
+    house3:
+      kind: linux
+      image: alpine:latest
+    house4:
+      kind: linux
+      image: alpine:latest
+  
+  links:
+    - endpoints:[ "sw-village2:Ethernet0/1", "house1 eth1"]
+    - endpoints: ["sw-village2:Ethernet0/2", "house2:eth1"]
+    - endpoints: ["sw-village2:Ethernet0/3", "house3:eth1"]
+    - endpoints: ["sw-village2:Ethernet0/4", "house4:eth1"]
+    
